@@ -9,8 +9,12 @@ func MapModel(name string) string {
 		return "deepseek/deepseek-v4-pro"
 	case "deepseek-v4-flash", "deepseek-flash":
 		return "deepseek/deepseek-v4-flash"
-	case "deepseek-v4.1", "deepseek4.1", "deepseek-v4.1-pro":
-		return "deepseek/deepseek-v4.1"
+	case "deepseek-v4.1", "deepseek4.1", "deepseek-v4.1-flash", "deepseek4.1-flash":
+		return "deepseek/deepseek-v4.1-flash"
+	case "deepseek-v4.1-flash-fast", "deepseek4.1-fast", "deepseek-v4.1-fast":
+		return "deepseek/deepseek-v4.1-flash-fast"
+	case "deepseek-v4.1-flash-ultrafast", "deepseek4.1-ultrafast", "deepseek-v4.1-ultrafast":
+		return "deepseek/deepseek-v4.1-flash-ultrafast"
 	case "minimax-m2.7", "minimax2.7":
 		return "MiniMaxAI/MiniMax-M2.7"
 	case "minimax-m2.5", "minimax2.5", "minimax":

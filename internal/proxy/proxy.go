@@ -684,7 +684,9 @@ func (p *Proxy) HandleModels(w http.ResponseWriter, r *http.Request) {
 			// DeepSeek
 			{ID: "deepseek/deepseek-v4-pro", Object: "model", Created: 0, OwnedBy: "deepseek"},
 			{ID: "deepseek/deepseek-v4-flash", Object: "model", Created: 0, OwnedBy: "deepseek"},
-			{ID: "deepseek/deepseek-v4.1", Object: "model", Created: 0, OwnedBy: "deepseek"},
+			{ID: "deepseek/deepseek-v4.1-flash", Object: "model", Created: 0, OwnedBy: "deepseek"},
+			{ID: "deepseek/deepseek-v4.1-flash-fast", Object: "model", Created: 0, OwnedBy: "deepseek"},
+			{ID: "deepseek/deepseek-v4.1-flash-ultrafast", Object: "model", Created: 0, OwnedBy: "deepseek"},
 			// Qwen
 			{ID: "Qwen/Qwen3.6-Max-Preview", Object: "model", Created: 0, OwnedBy: "qwen"},
 			{ID: "Qwen/Qwen3.6-Plus", Object: "model", Created: 0, OwnedBy: "qwen"},

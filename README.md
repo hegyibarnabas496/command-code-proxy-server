@@ -161,7 +161,9 @@ The proxy accepts full model IDs and these short aliases:
 | --- | --- |
 | `deepseek-v4-pro`, `deepseek-v4`, `deepseek-pro` | `deepseek/deepseek-v4-pro` |
 | `deepseek-v4-flash`, `deepseek-flash` | `deepseek/deepseek-v4-flash` |
-| `deepseek-v4.1`, `deepseek4.1`, `deepseek-v4.1-pro` | `deepseek/deepseek-v4.1` |
+| `deepseek-v4.1`, `deepseek4.1`, `deepseek-v4.1-flash` | `deepseek/deepseek-v4.1-flash` |
+| `deepseek-v4.1-flash-fast`, `deepseek4.1-fast` | `deepseek/deepseek-v4.1-flash-fast` |
+| `deepseek-v4.1-flash-ultrafast`, `deepseek4.1-ultrafast` | `deepseek/deepseek-v4.1-flash-ultrafast` |
 | `minimax-m2.7`, `minimax2.7` | `MiniMaxAI/MiniMax-M2.7` |
 | `minimax-m2.5`, `minimax2.5`, `minimax` | `MiniMaxAI/MiniMax-M2.5` |
 | `glm-5.1` | `zai-org/GLM-5.1` |

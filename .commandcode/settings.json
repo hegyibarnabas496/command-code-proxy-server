@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(ls ~/.vscode/extensions/commandcode.commandcode-vscode-0.2.7/dist/ 2>/dev/null; ls -la ~/.vscode/extensions/ 2>/dev/null; which command-code cmd 2>/dev/null; ls ~/.commandcode 2>/dev/null)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

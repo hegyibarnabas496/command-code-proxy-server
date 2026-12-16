@@ -214,7 +214,7 @@ Unknown model names are passed through unchanged.
 
 1. Client sends an OpenAI-compatible request to the local proxy.
 2. The proxy extracts system messages, maps the model name, and converts messages to CommandCode format.
-3. The proxy sends the request to `https://api.commandcode.ai/alpha/generate`.
+3. The proxy sends the request to `https://api.commandcode.ai/v1/generate`.
 4. CommandCode streaming NDJSON events are converted back to OpenAI-compatible SSE chunks or collected into a single JSON response.
 
 ## Version check
@@ -231,11 +231,14 @@ If the latest GitHub tag is newer than the current app version, the version line
 v1.0.8 (latest: v1.x.x)
 ```
 
-## CommandCode version header
+## CommandCode headers
 
 The upstream request includes:
 
 ```http
+User-Agent: cli
+x-cli-environment: production
+x-cli-surface: cli
 x-command-code-version: <latest npm command-code version>
 ```
 
@@ -245,4 +248,4 @@ The value is fetched from:
 https://registry.npmjs.org/command-code/latest
 ```
 
-The fetched version is cached for 30 minutes. If the registry request fails, the proxy uses the last cached version, or `unknown` if no version has been fetched yet.
+The fetched version is cached for 30 minutes. If the registry request fails, the proxy uses the last cached version, or a built-in fallback version if no version has been fetched yet.

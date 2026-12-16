@@ -51,7 +51,7 @@ func normalizeFinishReason(reason string) string {
 		return "tool_calls"
 	case "length", "max_tokens":
 		return "length"
-	case "content_filter", "content-filter":
+	case "content_filter", "content-filter", "refusal":
 		return "content_filter"
 	default:
 		return "stop"
@@ -107,9 +107,7 @@ func (p *Proxy) BuildRequest(openAIReq api.OpenAIChatRequest) (api.CCRequestBody
 			GitStatus:     "",
 			RecentCommits: []string{},
 		},
-		Memory: "",
-		Taste:  "",
-		Skills: "",
+		PermissionMode: "standard",
 		Params: api.CCChatParams{
 			Model:       model,
 			Messages:    ccMessages,
@@ -135,15 +133,17 @@ func (p *Proxy) CreateUpstreamRequest(ctx context.Context, ccBody api.CCRequestB
 	p.debugf("[DEBUG] CommandCode request body: %s", truncateLog(string(reqJSON)))
 
 	ccReq, err := http.NewRequestWithContext(ctx, http.MethodPost,
-		p.BaseURL+"/alpha/generate", bytes.NewReader(reqJSON))
+		p.BaseURL+"/v1/generate", bytes.NewReader(reqJSON))
 	if err != nil {
 		return nil, fmt.Errorf("failed to create upstream request: %w", err)
 	}
 
 	ccReq.Header.Set("Content-Type", "application/json")
 	ccReq.Header.Set("Authorization", "Bearer "+apiKey)
+	ccReq.Header.Set("User-Agent", "cli")
 	ccReq.Header.Set("x-command-code-version", version.GetCommandCodeVersion())
 	ccReq.Header.Set("x-cli-environment", "production")
+	ccReq.Header.Set("x-cli-surface", "cli")
 	ccReq.Header.Set("Accept", "text/event-stream")
 
 	return ccReq, nil
@@ -281,6 +281,20 @@ func (p *Proxy) StreamResponse(w http.ResponseWriter, r *http.Request, ccResp *h
 		switch event.Type {
 		case "text-delta":
 			delta := api.OpenAIDelta{Content: event.Text}
+			if !sentRole {
+				delta.Role = "assistant"
+				sentRole = true
+			}
+			p.WriteSSE(w, flusher, api.OpenAIChatResponse{
+				ID:      requestID,
+				Object:  "chat.completion.chunk",
+				Created: created,
+				Model:   model,
+				Choices: []api.OpenAIChoice{{Index: 0, Delta: &delta}},
+			})
+
+		case "reasoning-delta":
+			delta := api.OpenAIDelta{ReasoningContent: event.Text}
 			if !sentRole {
 				delta.Role = "assistant"
 				sentRole = true
@@ -443,6 +457,7 @@ func (p *Proxy) NonStreamResponse(w http.ResponseWriter, ccResp *http.Response, 
 	scanner.Buffer(make([]byte, 64*1024), 1024*1024)
 
 	var content strings.Builder
+	var reasoning strings.Builder
 	var inputTokens, outputTokens int
 	var hasToolCalls bool
 	var toolCalls []api.ToolCall
@@ -464,6 +479,8 @@ func (p *Proxy) NonStreamResponse(w http.ResponseWriter, ccResp *http.Response, 
 		switch event.Type {
 		case "text-delta":
 			content.WriteString(event.Text)
+		case "reasoning-delta":
+			reasoning.WriteString(event.Text)
 		case "tool-use":
 			hasToolCalls = true
 			toolCallByID[event.ToolCallID] = len(toolCalls)
@@ -533,8 +550,9 @@ func (p *Proxy) NonStreamResponse(w http.ResponseWriter, ccResp *http.Response, 
 	}
 
 	msg := &api.OpenAIMessage{
-		Role:    "assistant",
-		Content: content.String(),
+		Role:             "assistant",
+		Content:          content.String(),
+		ReasoningContent: reasoning.String(),
 	}
 	finishReason := "stop"
 	if hasToolCalls {

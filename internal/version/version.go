@@ -21,6 +21,7 @@ var (
 )
 
 const versionCacheDuration = 30 * time.Minute
+const fallbackVersion = "1.97.0"
 
 // GetCommandCodeVersion fetches the latest version from npm registry
 // It caches the result for 30 minutes to avoid excessive API calls
@@ -43,7 +44,7 @@ func GetCommandCodeVersion() string {
 		if versionInfo != nil {
 			return versionInfo.Version
 		}
-		return "unknown"
+		return fallbackVersion
 	}
 
 	// Update cache

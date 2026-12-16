@@ -48,12 +48,13 @@ type CCConfig struct {
 }
 
 type CCRequestBody struct {
-	Config   CCConfig     `json:"config"`
-	Memory   string       `json:"memory"`
-	Taste    string       `json:"taste"`
-	Skills   string       `json:"skills"`
-	Params   CCChatParams `json:"params"`
-	ThreadID string       `json:"threadId"`
+	Config         CCConfig     `json:"config"`
+	Memory         *string      `json:"memory"`
+	Taste          *string      `json:"taste"`
+	Skills         *string      `json:"skills"`
+	PermissionMode string       `json:"permissionMode"`
+	Params         CCChatParams `json:"params"`
+	ThreadID       string       `json:"threadId"`
 }
 
 type CCStreamEvent struct {

@@ -44,6 +44,9 @@ jobs:
       - name: Push synchronized main branch
         run: git push origin main
 
+      - name: Log out of Docker Hub
+        run: docker logout || true
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -73,6 +76,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Log out of Docker Hub
+        run: docker logout || true
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
